@@ -7,31 +7,16 @@
   src: url("/fonts/pinyon-title.woff2") format("woff2");
   unicode-range: U+20, U+27, U+42, U+4C, U+61, U+63, U+65, U+67, U+6C, U+6E-6F, U+73;
 }
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/eb-garamond.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
 // ----------------------------------------------- //
-
-// -------------- THEME SWITCHER -------------- //
-@mixin dark-appearance {
-  filter: invert(1);
-  img {
-    filter: invert(1);
-
-    &.invertable { filter: invert(0); }
-  }
-  iframe {
-    filter: invert(1);
-
-    &.invertable { filter: invert(0); }
-  }
-  .emoji, .f1-lights, .rose-sticker, .f1-track-lap, .album-sticker, .lyric-pop {
-    filter: invert(1);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  html { background: #000; }
-  body { @include dark-appearance; }
-}
-// -------------------------------------------- //
 
 // 注意：本文件编译后的 CSS 已内联到 templates/base.html 的 <style> 块中。
 // 修改样式后需重新 build，把 public/style.css 的内容同步到 base.html。
@@ -44,8 +29,8 @@ html { height: 100%; }
 
 body {
   color: #181818;
-  font-family: "Times New Roman", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
-  font-size: 16px;
+  font-family: "EB Garamond", "Times New Roman", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  font-size: 16.5px;
   font-weight: 400;
   line-height: 1.75;
   margin: 0;
@@ -66,25 +51,32 @@ a {
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
   &:hover {
     color: #000;
-    text-decoration-color: #000;
+    text-decoration-color: #9e1b1e;
   }
 }
 
 header nav a,
 footer nav a {
   color: #6a6a6a;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 400;
   text-decoration: none;
   &:hover {
     color: #000;
     text-decoration: underline;
-    text-decoration-color: #000;
+    text-decoration-color: #9e1b1e;
   }
 }
 
+.nav-sep,
+.meta-sep,
+.date-sep {
+  color: #b5b0a8;
+  font-weight: 400;
+}
+
 ::selection {
-  background: #000;
+  background: #1f4e6e;
   color: #fff;
 }
 
@@ -107,7 +99,7 @@ footer nav a {
     left: 0;
     width: 100%;
     height: 2px;
-    background: #000;
+    background: #9e1b1e;
     transform-origin: 0 50%;
     transform: scaleX(0);
     animation: read-progress linear both;
@@ -122,10 +114,11 @@ footer nav a {
 
 .post-date, .post-meta {
   color: #6a6a6a;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 14px;
+  font-family: "EB Garamond", "Times New Roman", "Songti SC", serif;
+  font-size: 15px;
   font-weight: 400;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: oldstyle-nums tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 .post-meta {
@@ -149,11 +142,12 @@ h1 {
 
 h1.site-title {
   font-family: "Pinyon Script", "Snell Roundhand", "Apple Chancery", Georgia, serif;
-  font-size: 48px;
+  font-size: 50px;
   font-weight: 400;
   letter-spacing: 0.01em;
-  line-height: 1.2;
-  margin: 28px 0 16px;
+  line-height: 1.15;
+  margin: 6px 0 16px;
+  padding-left: 42px;
 }
 
 h2 {
@@ -341,11 +335,47 @@ dialog.img-lightbox {
   }
 }
 
+.colophon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 44px 0 8px;
+}
+
+.colophon-seal {
+  color: #9e1b1e;
+  opacity: 0.68;
+  transform: rotate(-11deg);
+  flex-shrink: 0;
+}
+
+.colophon-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+}
+
+.colophon-sig {
+  font-family: "Pinyon Script", "Snell Roundhand", "Apple Chancery", Georgia, serif;
+  font-size: 26px;
+  color: #181818;
+}
+
+.colophon-date {
+  font-family: "EB Garamond", "Times New Roman", serif;
+  font-size: 13px;
+  font-variant-numeric: oldstyle-nums tabular-nums;
+  color: #6a6a6a;
+  letter-spacing: 0.04em;
+}
+
 .post-nav {
   display: flex;
   justify-content: space-between;
   gap: 24px;
-  margin: 48px 0 24px;
+  margin: 36px 0 24px;
   padding-top: 24px;
   border-top: 1px solid #ececec;
   font-size: 14px;
@@ -406,7 +436,7 @@ header nav {
 }
 
 footer {
-  margin-top: 48px;
+  margin-top: 36px;
 }
 
 // Footer content
@@ -451,7 +481,13 @@ footer {
 }
 
 .home {
-  h2 { margin: 36px 0 12px; }
+  h2 {
+    margin: 36px 0 12px;
+    &::first-letter {
+      color: #9e1b1e;
+      font-size: 1.22em;
+    }
+  }
   ul { margin: 8px 0; }
   li { margin: 12px 0; }
 }
@@ -608,30 +644,44 @@ footer {
 
 .home-hero {
   position: relative;
-  padding-right: 88px;
+  padding-top: 24px;
+  padding-right: 104px;
+}
+
+.zastavka {
+  position: absolute;
+  left: -8px;
+  top: 0;
+  pointer-events: none;
+  opacity: 0.92;
 }
 
 .rose-sticker {
   position: absolute;
   right: 0;
-  top: -8px;
-  width: 78px;
-  height: 91px;
-  transform: rotate(9deg);
+  top: -4px;
+  width: 88px;
+  height: 114px;
+  transform: rotate(7deg);
   transition: transform 0.28s ease;
   cursor: default;
-  svg {
+  picture, img {
     display: block;
-    filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.16));
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0;
+    margin: 0;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
   }
   &:hover {
-    transform: rotate(13deg) translateY(-2px);
+    transform: rotate(11deg) translateY(-2px);
   }
 }
 
 .rose-tape {
   position: absolute;
-  left: 10px;
+  left: 16px;
   bottom: 14px;
   width: 34px;
   height: 11px;
@@ -639,9 +689,9 @@ footer {
   border-left: 1px dashed rgba(0, 0, 0, 0.12);
   border-right: 1px dashed rgba(0, 0, 0, 0.12);
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
-  transform: rotate(-26deg);
+  transform: rotate(-24deg);
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 
 .fact-f1 {
@@ -697,11 +747,17 @@ footer {
 
 .paper-desk {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  margin: 32px 0 16px;
+  gap: 16px;
+  margin: 28px 0 4px;
   padding: 0 4px;
-  pointer-events: none;
+}
+
+.desk-nav {
+  flex: 1;
+  text-align: center;
+  padding-top: 8px;
 }
 
 .album-sticker {
@@ -824,12 +880,23 @@ footer {
 
 @media (max-width: 640px) {
   .w { padding: 40px 20px; }
-  h1.site-title { font-size: 36px; }
+  h1.site-title {
+    font-size: 38px;
+    padding-left: 34px;
+  }
   table { display: block; overflow-x: auto; }
   .post-nav { flex-direction: column; gap: 12px; }
   .friends-grid { grid-template-columns: 1fr; gap: 20px; }
   .home-cols { grid-template-columns: 1fr; gap: 16px; }
-  .home-hero { padding-right: 64px; }
+  .home-hero {
+    padding-top: 20px;
+    padding-right: 72px;
+  }
+  .zastavka {
+    width: 140px;
+    height: 60px;
+    left: -6px;
+  }
   .home-posts .post-desc {
     white-space: normal;
     display: -webkit-box;
@@ -837,15 +904,14 @@ footer {
     -webkit-box-orient: vertical;
   }
   .rose-sticker {
-    width: 56px;
-    height: 65px;
-    top: -4px;
-    svg { width: 56px; height: 65px; }
+    width: 64px;
+    height: 83px;
+    top: 0;
   }
   .rose-tape {
-    left: 6px;
+    left: 10px;
     bottom: 9px;
-    width: 25px;
+    width: 24px;
     height: 8px;
   }
   .f1-doodle {
@@ -871,7 +937,7 @@ iframe[title="Powered by Netlify"] {
 
 @media print {
   header nav, .copy-btn, .post-nav, #giscus-mount, footer, .read-progress, .zola-anchor,
-  .rose-sticker, .f1-doodle, .paper-desk {
+  .rose-sticker, .zastavka, .f1-doodle, .paper-desk {
     display: none !important;
   }
   .w { max-width: 100%; padding: 0; }
