@@ -1,5 +1,5 @@
 [build]
-  command = "sh scripts/build-edgeone.sh"
+  command = "sh scripts/build.sh"
   publish = "public"
 
 [[edge_functions]]
