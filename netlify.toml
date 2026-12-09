@@ -16,7 +16,7 @@
   function = "blog-middleware"
 
   [edge_functions.header]
-  user-agent = "^(curl|wget|httpie|fetch|xh)\\b"
+  user-agent = "^([cC][uU][rR][lL]|[wW][gG][eE][tT]|[hH][tT][tT][pP][iI][eE]|[fF][eE][tT][cC][hH]|[xX][hH])\\b"
 
 [[edge_functions]]
   path = "/*"
@@ -24,4 +24,4 @@
   function = "blog-middleware"
 
   [edge_functions.header]
-  accept = "(?i)text/markdown"
+  accept = "[tT][eE][xX][tT]/[mM][aA][rR][kK][dD][oO][wW][nN]"
