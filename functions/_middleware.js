@@ -212,20 +212,19 @@ function htmlToMarkdown(html, pageUrl) {
   return `${header.join("\n\n")}\n\n${body}\n`;
 }
 
-export async function onRequest(context) {
-  const { request } = context;
+export async function handleBlogRequest(request, { fetchNext, fetchHtml, fetchAtom }) {
   if (request.method !== "GET" && request.method !== "HEAD") {
-    return context.next();
+    return fetchNext();
   }
 
   const url = new URL(request.url);
   if (url.pathname.startsWith("/cdn-cgi/") || url.pathname.startsWith("/api/") || ASSET_EXT_RE.test(url.pathname)) {
-    return context.next();
+    return fetchNext();
   }
 
   if (url.pathname === "/random" || url.pathname === "/random/") {
     try {
-      const atomRes = await context.env.ASSETS.fetch(new URL("/atom.xml", url));
+      const atomRes = await fetchAtom(url);
       const entries = atomRes.ok ? parseAtomEntries(await atomRes.text(), 20) : [];
       const target = entries.length ? entries[Math.floor(Math.random() * entries.length)].href : "https://lanlance.cn/posts/";
       return new Response(null, {
@@ -246,12 +245,12 @@ export async function onRequest(context) {
   const wantsMarkdown = /\btext\/markdown\b/i.test(accept);
 
   if (!isCli && !wantsMarkdown) {
-    return context.next();
+    return fetchNext();
   }
 
   try {
     if (isCli && !wantsMarkdown && (url.pathname === "/" || url.pathname === "")) {
-      const atomRes = await context.env.ASSETS.fetch(new URL("/atom.xml", url));
+      const atomRes = await fetchAtom(url);
       const entries = atomRes.ok ? parseAtomEntries(await atomRes.text(), 8) : [];
       const card = renderTerminalCard(entries);
       return new Response(request.method === "HEAD" ? null : card, {
@@ -265,7 +264,7 @@ export async function onRequest(context) {
     }
 
     if (isCli && !wantsMarkdown && (url.pathname === "/posts" || url.pathname === "/posts/")) {
-      const atomRes = await context.env.ASSETS.fetch(new URL("/atom.xml", url));
+      const atomRes = await fetchAtom(url);
       const entries = atomRes.ok ? parseAtomEntries(await atomRes.text(), 20) : [];
       const archive = renderTerminalArchive(entries);
       return new Response(request.method === "HEAD" ? null : archive, {
@@ -278,7 +277,7 @@ export async function onRequest(context) {
       });
     }
 
-    const res = await context.next();
+    const res = await (fetchHtml ? fetchHtml(url) : fetchNext());
     const ct = res.headers.get("content-type") || "";
     if (res.status !== 200 || !ct.includes("text/html")) {
       return res;
@@ -296,6 +295,13 @@ export async function onRequest(context) {
       },
     });
   } catch {
-    return context.next();
+    return fetchNext();
   }
+}
+
+export async function onRequest(context) {
+  return handleBlogRequest(context.request, {
+    fetchNext: () => context.next(),
+    fetchAtom: (url) => context.env.ASSETS.fetch(new URL("/atom.xml", url)),
+  });
 }
