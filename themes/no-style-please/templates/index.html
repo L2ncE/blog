@@ -144,6 +144,112 @@
       if (timer) { clearInterval(timer); timer = null; }
     });
   });
+
+  var f1Row = document.querySelector('.fact-f1');
+  if (f1Row) {
+    var car = f1Row.querySelector('.f1-car');
+    var lights = Array.prototype.slice.call(f1Row.querySelectorAll('.f1-lights i'));
+    var racing = false;
+    var seqTimers = [];
+
+    function resetLights() {
+      seqTimers.forEach(clearTimeout);
+      seqTimers = [];
+      lights.forEach(function(l){ l.classList.remove('is-on'); });
+    }
+
+    function launchCar() {
+      if (racing || !car) return;
+      racing = true;
+      resetLights();
+      lights.forEach(function(l, idx){
+        seqTimers.push(setTimeout(function(){ l.classList.add('is-on'); }, idx * 240));
+      });
+      seqTimers.push(setTimeout(function(){
+        lights.forEach(function(l){ l.classList.remove('is-on'); });
+        var rect = car.getBoundingClientRect();
+        var pad = 20;
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var pts = [
+          { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
+          { x: vw - pad, y: rect.top + rect.height / 2 },
+          { x: vw - pad, y: vh - pad },
+          { x: pad, y: vh - pad },
+          { x: pad, y: pad },
+          { x: vw - pad, y: pad },
+          { x: vw - pad, y: rect.top + rect.height / 2 },
+          { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+        ];
+        var segs = [];
+        var total = 0;
+        for (var i = 0; i < pts.length - 1; i++) {
+          var dx = pts[i + 1].x - pts[i].x;
+          var dy = pts[i + 1].y - pts[i].y;
+          var len = Math.hypot(dx, dy);
+          var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+          segs.push({ x0: pts[i].x, y0: pts[i].y, dx: dx, dy: dy, len: len, ang: ang, start: total });
+          total += len;
+        }
+        var racer = document.createElement('span');
+        racer.className = 'f1-racer';
+        racer.setAttribute('aria-hidden', 'true');
+        racer.textContent = '🏎️';
+        document.body.appendChild(racer);
+        car.classList.add('is-away');
+
+        var dur = Math.max(2400, Math.min(3600, total * 0.72));
+        var t0 = performance.now();
+        var lastTrail = 0;
+
+        function dropSmoke(x, y) {
+          var s = document.createElement('span');
+          s.className = 'f1-trail';
+          s.style.left = x + 'px';
+          s.style.top = y + 'px';
+          document.body.appendChild(s);
+          setTimeout(function(){ s.remove(); }, 460);
+        }
+
+        function step(now) {
+          var p = Math.min(1, (now - t0) / dur);
+          var eased = p < 0.08
+            ? 0.08 * Math.pow(p / 0.08, 1.8)
+            : (p > 0.92 ? 1 - 0.08 * Math.pow((1 - p) / 0.08, 1.8) : p);
+          var d = eased * total;
+          var seg = segs[segs.length - 1];
+          for (var j = 0; j < segs.length; j++) {
+            if (d <= segs[j].start + segs[j].len) { seg = segs[j]; break; }
+          }
+          var f = seg.len ? (d - seg.start) / seg.len : 1;
+          var x = seg.x0 + seg.dx * f;
+          var y = seg.y0 + seg.dy * f;
+          // 🏎️ 默认朝左，向右行驶时翻转；沿边转向时顺着行进方向旋转
+          var flip = Math.abs(seg.ang) < 90 ? -1 : 1;
+          var rot = flip === -1 ? seg.ang : (seg.ang > 0 ? seg.ang - 180 : seg.ang + 180);
+          racer.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%) rotate(' + rot.toFixed(1) + 'deg) scaleX(' + flip + ')';
+          if (now - lastTrail > 38) {
+            lastTrail = now;
+            dropSmoke(x, y);
+          }
+          if (p < 1) {
+            requestAnimationFrame(step);
+          } else {
+            racer.remove();
+            car.classList.remove('is-away');
+            racing = false;
+          }
+        }
+        requestAnimationFrame(step);
+      }, 1520));
+    }
+
+    f1Row.addEventListener('mouseenter', launchCar);
+    f1Row.addEventListener('click', launchCar);
+    f1Row.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); launchCar(); }
+    });
+  }
 })();
 </script>
 {% endblock footer -%}
