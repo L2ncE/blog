@@ -1178,11 +1178,6 @@ footer {
   }
 }
 
-#nl-badge-frame,
-iframe[title="Powered by Netlify"] {
-  display: none !important;
-}
-
 @media print {
   header nav, .copy-btn, .post-nav, #giscus-mount, footer, .read-progress, .zola-anchor,
   .rose-sticker, .zastavka, .paper-desk, .f1-racer, .f1-trail {
