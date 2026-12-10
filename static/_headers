@@ -1,8 +1,12 @@
 /*
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Link: </fonts/eb-garamond.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
 
 /atom.xml
+  Cache-Control: public, max-age=3600
+
+/search.json
   Cache-Control: public, max-age=3600
 
 /robots.txt

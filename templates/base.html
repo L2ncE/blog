@@ -25,6 +25,7 @@
 <link rel="icon" type="image/png" href="{{ get_url(path=config.extra.logo, trailing_slash=false) }}">
 <link rel="alternate" type="application/atom+xml" title="RSS" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"{% if page.date %}BlogPosting","datePublished":{{ page.date | json_encode() | safe }}{% else %}WebSite"{% endif %},"url":{{ url | json_encode() | safe }},"name":{{ title | json_encode() | safe }},"headline":{{ title | json_encode() | safe }},"description":{{ description | json_encode() | safe }},"author":{"@type":"Person","name":{{ config.author | json_encode() | safe }}}}</script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/random*","/atom.xml","/search.json","/llms.txt","/robots.txt","/.well-known/*"]}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <link rel="preload" href="/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 {% block head %}{% endblock head -%}
 <style>{% include "css/core.html" %}{% block page_css %}{% endblock page_css %}</style>
@@ -45,6 +46,56 @@
 {% block footer_nav %}<div class="footer-content"><nav>{% for item in config.extra.footer_nav %}<a href="{{ item.url | safe }}">{{ item.name }}</a>{% if not loop.last %}<span class="nav-sep" aria-hidden="true">&nbsp;|&nbsp;</span>{% endif %}{% endfor %}</nav></div>{% endblock footer_nav -%}
 </footer>
 </div>
+<script>
+(()=>{
+let idx,dlg,inp,ul,sel=0,rows=[];
+const paint=q=>{
+  const k=q.trim().toLowerCase();
+  rows=(idx||[]).filter(([t,p,d])=>!k||t.toLowerCase().includes(k)||p.toLowerCase().includes(k)||d.includes(k)).slice(0,12);
+  sel=0;ul.textContent='';
+  if(!rows.length){const li=document.createElement('li');li.className='cmd-k-empty';li.textContent='No matches';ul.appendChild(li);return;}
+  rows.forEach(([t,p,d],i)=>{
+    const li=document.createElement('li'),a=document.createElement('a');
+    a.href=p;if(i===0)a.className='is-sel';
+    const sp=document.createElement('span');sp.textContent=t;a.appendChild(sp);
+    if(d){const tm=document.createElement('time');tm.textContent=d;a.appendChild(tm);}
+    li.appendChild(a);ul.appendChild(li);
+  });
+};
+const hi=()=>{ul.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('is-sel',i===sel));ul.querySelector('a.is-sel')?.scrollIntoView({block:'nearest'});};
+const openSearch=async()=>{
+  if(!dlg){
+    dlg=document.createElement('dialog');dlg.className='cmd-k';dlg.setAttribute('aria-label','Quick jump');
+    inp=document.createElement('input');inp.type='search';inp.placeholder='Jump to post...';inp.setAttribute('aria-label','Search posts');
+    ul=document.createElement('ul');ul.className='cmd-k-list';
+    dlg.append(inp,ul);document.body.appendChild(dlg);
+    dlg.onclick=e=>{if(e.target===dlg)dlg.close();};
+    inp.oninput=()=>paint(inp.value);
+    inp.onkeydown=e=>{
+      if(e.key==='ArrowDown'){e.preventDefault();if(rows.length){sel=(sel+1)%rows.length;hi();}}
+      else if(e.key==='ArrowUp'){e.preventDefault();if(rows.length){sel=(sel-1+rows.length)%rows.length;hi();}}
+      else if(e.key==='Enter'&&rows[sel]){e.preventDefault();location.href=rows[sel][1];}
+    };
+  }
+  if(!idx){try{idx=await(await fetch('/search.json')).json();}catch{idx=[];}}
+  inp.value='';paint('');if(!dlg.open)dlg.showModal();inp.focus();
+};
+addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();return;}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  if(document.querySelector('dialog[open]'))return;
+  if(e.key==='/'){e.preventDefault();openSearch();}
+  else if(e.key==='r')location.href='/random';
+  else if(e.key==='j')scrollBy({top:180,behavior:'smooth'});
+  else if(e.key==='k')scrollBy({top:-180,behavior:'smooth'});
+  else if(e.key==='['){const a=document.querySelector('.post-nav-prev');if(a)location.href=a.href;}
+  else if(e.key===']'){const a=document.querySelector('.post-nav-next');if(a)location.href=a.href;}
+});
+})();
+</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"c3d7dadaf7ca4a128e56dbd039d25cf6"}'></script>
 </body>
 </html>

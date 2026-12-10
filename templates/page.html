@@ -8,7 +8,7 @@
 {% block header -%}
 <p><a href="..">..</a>/{{ page.slug }}</p>
 {% if page.date %}<p class="post-meta"><time datetime="{{ page.date }}">{{ page.date | date(format="%Y | %m | %d") }}</time>{% if page.word_count %} <span class="meta-sep">&middot;</span> {{ page.word_count }} 字 <span class="meta-sep">&middot;</span> {{ page.reading_time }} min{% endif %}</p>{% endif -%}
-<h1>{{ page.title }}</h1>
+<h1{% if page.date %} style="view-transition-name:pt-{{ page.slug }}"{% endif %}>{{ page.title }}</h1>
 {% endblock header -%}
 
 {% block content -%}

@@ -5,7 +5,7 @@ default_language = "zh"
 author = "LanLance"
 taxonomies = [{ name = "tags" }, { name = "categories" }]
 generate_feeds = true
-feed_filenames = ["atom.xml"]
+feed_filenames = ["atom.xml", "search.json"]
 feed_limit = 20
 minify_html = true
 compile_sass = false
