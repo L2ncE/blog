@@ -6,7 +6,7 @@
   "outputDirectory": "public",
   "trailingSlash": true,
   "proxy": {
-    "entrypoint": "proxy.mjs",
+    "entrypoint": "proxy.js",
     "matcher": [
       "/((?!images/|fonts/|css/|js/|.*\\.(?:png|jpe?g|webp|avif|gif|svg|ico|xml|xsl|txt|json|css|js|woff2?|map)$).*)"
     ]
