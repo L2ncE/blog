@@ -4,11 +4,17 @@ set -eu
 ZOLA_VERSION="${ZOLA_VERSION:-0.22.1}"
 
 if command -v zola >/dev/null 2>&1; then
-  exec zola build
+  INSTALLED="$(zola --version 2>/dev/null | awk '{print $2}')"
+  if [ "$INSTALLED" = "$ZOLA_VERSION" ]; then
+    exec zola build
+  fi
 fi
 
 if [ -x "${HOME}/.local/bin/zola" ]; then
-  exec "${HOME}/.local/bin/zola" build
+  INSTALLED="$("${HOME}/.local/bin/zola" --version 2>/dev/null | awk '{print $2}')"
+  if [ "$INSTALLED" = "$ZOLA_VERSION" ]; then
+    exec "${HOME}/.local/bin/zola" build
+  fi
 fi
 
 ARCH="$(uname -m)"
