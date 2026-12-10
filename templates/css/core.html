@@ -1,9 +1,9 @@
-@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/pinyon-title.woff2") format("woff2");unicode-range:U+20,U+27,U+42,U+4C,U+61,U+63,U+65,U+67,U+6C,U+6E-6F,U+73}
 @font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/eb-garamond.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"GaramondFallback";src:local("Times New Roman"),local("Georgia");size-adjust:96%;ascent-override:96%;descent-override:28%;line-gap-override:0%}
 *,*::before,*::after{box-sizing:border-box}
 html,body{background:#fff}
 html{height:100%;scrollbar-gutter:stable}
-body{color:#181818;font-family:"EB Garamond","Times New Roman","Songti SC","Noto Serif CJK SC","SimSun",serif;font-size:16.5px;font-weight:400;line-height:1.75;margin:0;min-height:100%;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{color:#181818;font-family:"EB Garamond","GaramondFallback","Times New Roman","Songti SC","Noto Serif CJK SC","SimSun",serif;font-size:16.5px;font-weight:400;line-height:1.75;margin:0;min-height:100%;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:#181818;font-weight:500;text-decoration:underline;text-decoration-color:#d4d4d4;text-underline-offset:4px;text-decoration-thickness:1px;transition:color .15s ease,text-decoration-color .15s ease}
 a:hover{color:#000;text-decoration-color:#9e1b1e}
 header nav a,footer nav a{color:#6a6a6a;font-size:14.5px;font-weight:400;text-decoration:none}
@@ -17,7 +17,7 @@ header nav a.nav-active::after{content:"";position:absolute;left:50%;bottom:-2px
 .w{max-width:720px;margin:0 auto;padding:64px 32px}
 h1,h2,h3,h4,h5,h6{color:#000;font-weight:600;letter-spacing:-.015em;line-height:1.35;text-wrap:balance}
 h1{font-size:24px;font-weight:700;margin:24px 0 20px}
-h1.site-title{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",Georgia,serif;font-size:50px;font-weight:400;letter-spacing:.01em;line-height:1.15;margin:6px 0 16px;padding-left:42px}
+h1.site-title{font-family:"Pinyon Script",Georgia,serif;font-size:50px;font-weight:400;letter-spacing:.01em;line-height:1.15;min-height:1.15em;margin:6px 0 16px;padding-left:42px}
 h2{font-size:18px;font-weight:700;margin:48px 0 16px}
 h3,h4,h5,h6{font-size:18px;font-weight:600;margin:32px 0 12px}
 p{margin:20px 0;text-wrap:pretty}
