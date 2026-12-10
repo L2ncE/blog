@@ -1,0 +1,37 @@
+@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/pinyon-title.woff2") format("woff2");unicode-range:U+20,U+27,U+42,U+4C,U+61,U+63,U+65,U+67,U+6C,U+6E-6F,U+73}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/eb-garamond.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+*,*::before,*::after{box-sizing:border-box}
+html,body{background:#fff}
+html{height:100%;scrollbar-gutter:stable}
+body{color:#181818;font-family:"EB Garamond","Times New Roman","Songti SC","Noto Serif CJK SC","SimSun",serif;font-size:16.5px;font-weight:400;line-height:1.75;margin:0;min-height:100%;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:#181818;font-weight:500;text-decoration:underline;text-decoration-color:#d4d4d4;text-underline-offset:4px;text-decoration-thickness:1px;transition:color .15s ease,text-decoration-color .15s ease}
+a:hover{color:#000;text-decoration-color:#9e1b1e}
+header nav a,footer nav a{color:#6a6a6a;font-size:14.5px;font-weight:400;text-decoration:none}
+header nav a:hover,footer nav a:hover{color:#000;text-decoration:underline;text-decoration-color:#9e1b1e}
+header nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;row-gap:8px;column-gap:16px;margin-bottom:16px;text-align:center}
+header nav a{white-space:nowrap;font-variant-caps:small-caps;letter-spacing:.06em;position:relative;padding-bottom:4px}
+header nav a.nav-active{color:#000;font-weight:500}
+header nav a.nav-active::after{content:"";position:absolute;left:50%;bottom:-2px;width:4px;height:4px;border-radius:50%;background:#9e1b1e;transform:translateX(-50%)}
+.nav-sep,.meta-sep,.date-sep{color:#b5b0a8;font-weight:400}
+::selection{background:#1f4e6e;color:#fff}
+.w{max-width:720px;margin:0 auto;padding:64px 32px}
+h1,h2,h3,h4,h5,h6{color:#000;font-weight:600;letter-spacing:-.015em;line-height:1.35;text-wrap:balance}
+h1{font-size:24px;font-weight:700;margin:24px 0 20px}
+h1.site-title{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",Georgia,serif;font-size:50px;font-weight:400;letter-spacing:.01em;line-height:1.15;margin:6px 0 16px;padding-left:42px}
+h2{font-size:18px;font-weight:700;margin:48px 0 16px}
+h3,h4,h5,h6{font-size:18px;font-weight:600;margin:32px 0 12px}
+p{margin:20px 0;text-wrap:pretty}
+ul,ol{margin:16px 0;padding-left:24px}
+ul{list-style:none;padding-left:20px}
+ul>li{position:relative}
+ul>li::before{content:"◆";position:absolute;left:-17px;top:14.5px;transform:translateY(-50%);color:#9e1b1e;font-size:7px;line-height:1;opacity:.82}
+li{margin:12px 0}
+*:target{background:#f2f2f2;border-radius:4px}
+.post-date,.post-meta{color:#6a6a6a;font-family:"EB Garamond","Times New Roman","Songti SC",serif;font-size:15px;font-weight:400;font-variant-numeric:oldstyle-nums tabular-nums;letter-spacing:.02em}
+.post-desc{display:block;color:#6a6a6a;font-size:14px;font-weight:400;line-height:1.6;margin-top:4px}
+nav{text-align:center}
+footer{margin-top:36px}
+.footer-content{display:flex;flex-direction:column;align-items:center;gap:16px}
+img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:8px}
+@media (max-width:640px){.w{padding:40px 20px}header nav{justify-content:center;column-gap:14px}h1.site-title{font-size:38px;padding-left:34px}}
+@media print{header nav,.copy-btn,.post-nav,#giscus-mount,footer,.read-progress,.zola-anchor,.rose-sticker,.zastavka,.paper-desk,.f1-racer,.f1-trail{display:none!important}.w{max-width:100%;padding:0}pre code{border:1px solid #999;white-space:pre-wrap}}

@@ -1,0 +1,93 @@
+{% extends "base.html" -%}
+
+{% block head -%}
+<link rel="preload" href="/fonts/pinyon-title.woff2" as="font" type="font/woff2" crossorigin>
+{% endblock head -%}
+{% block page_css %}{% include "css/home.html" %}{% endblock page_css %}
+
+{% block header -%}
+<div class="home-hero">
+<svg class="zastavka" viewBox="0 0 228 96" width="188" height="79" fill="none" aria-hidden="true"><g stroke="#181818" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5L33 15 24 25 15 15Z" fill="#1f4e6e"/><path d="M24 9L29 15 24 21 19 15Z" fill="#9e1b1e"/><path d="M33 15C42 9 54 9 63 16 70 22 63 29 55 25 50 22 52 16 58 17" stroke="#9e1b1e" stroke-width="4.2"/><path d="M33 15C42 9 54 9 63 16 70 22 63 29 55 25 50 22 52 16 58 17" stroke="#181818" stroke-width="1.05"/><path d="M68 18C82 7 104 7 118 18 104 29 82 29 68 18Z" fill="#1f4e6e"/><path d="M80 18C88 11 98 11 106 18 98 25 88 25 80 18Z" fill="#9e1b1e"/><path d="M93 5L97 11 93 13 89 11Z" fill="#9e1b1e"/><path d="M118 18C131 9 149 9 160 18 168 25 159 30 151 25 146 21 150 16 156 18" stroke="#9e1b1e" stroke-width="3.8"/><path d="M118 18C131 9 149 9 160 18 168 25 159 30 151 25 146 21 150 16 156 18" stroke="#181818" stroke-width="1.05"/><path d="M164 17C177 10 192 12 206 18 193 24 181 26 169 20Z" fill="#1f4e6e"/><path d="M206 18C214 16 220 14 224 18 220 22 214 20 206 18Z" fill="#9e1b1e"/><path d="M24 25C14 35 12 46 24 56 33 63 30 74 20 77 13 79 10 73 16 69" stroke="#9e1b1e" stroke-width="4"/><path d="M24 25C14 35 12 46 24 56 33 63 30 74 20 77 13 79 10 73 16 69" stroke="#181818" stroke-width="1.05"/><path d="M23 36C32 39 33 47 24 50 18 47 18 39 23 36Z" fill="#1f4e6e"/><path d="M20 60C11 63 10 70 18 73 24 70 25 63 20 60Z" fill="#1f4e6e"/><path d="M20 77C21 85 15 91 9 88 5 86 7 81 11 83" stroke="#181818" stroke-width="1.25"/><circle cx="93" cy="18" r="2.2" fill="#fff"/><circle cx="24" cy="15" r="1.8" fill="#fff"/></g></svg>
+<h1 class="site-title">{{ config.title }}</h1>
+<div class="rose-sticker" aria-hidden="true"><span class="rose-tape"></span><picture><source srcset="/images/stickers/rose-88.avif 1x, /images/stickers/rose.avif 2x" type="image/avif"><img src="/images/stickers/rose-88.webp" srcset="/images/stickers/rose-88.webp 1x, /images/stickers/rose.webp 2x" alt="" width="88" height="114" decoding="async"></picture></div>
+</div>
+{% endblock header -%}
+
+{% block content -%}
+<div class="home">
+{{ section.content | safe }}
+{% set recent = [] %}{% for p in config.extra.recent_sections %}{% set s = get_section(path=p) %}{% set_global recent = recent | concat(with=s.pages) %}{% endfor -%}
+{% set first_sec = get_section(path=config.extra.recent_sections | first) -%}
+<ul class="home-posts">
+{% for p in recent | sort(attribute='date') | reverse | slice(end=config.extra.recent_limit) -%}
+<li><a href="{{ p.permalink | safe }}">{% if p.date %}<time class="post-date" datetime="{{ p.date }}">{{ p.date | date(format="%Y | %m | %d") }}</time> <span class="date-sep">&mdash;</span> {% endif %}{{ p.title }}</a>{% if p.description %}<span class="post-desc">{{ p.description }}</span>{% endif %}</li>
+{% endfor -%}
+<li><a href="{{ first_sec.permalink }}">...{{ first_sec.title }}</a></li>
+</ul>
+</div>
+{% endblock content -%}
+
+{% block footer -%}
+<div class="paper-desk">
+<div class="album-sticker album-sticker--mbdtf" data-lyric="Runaway fast as you can!!!!" data-tone="mbdtf" aria-hidden="true"><span class="album-tape"></span><div class="album-sleeve"><picture><source srcset="/images/stickers/mbdtf.avif" type="image/avif"><img src="/images/stickers/mbdtf.webp" alt="" width="64" height="64" decoding="async"></picture></div></div>
+<nav class="desk-nav" aria-label="Footer">{% for item in config.extra.footer_nav %}<a href="{{ item.url | safe }}">{{ item.name }}</a>{% if not loop.last %}<span class="nav-sep" aria-hidden="true">&nbsp;|&nbsp;</span>{% endif %}{% endfor %}</nav>
+<div class="album-sticker album-sticker--igor" data-lyric="YOU MAKE MY EARFQUAKE!!!" data-tone="igor" aria-hidden="true"><span class="album-tape"></span><div class="album-sleeve"><picture><source srcset="/images/stickers/igor.avif" type="image/avif"><img src="/images/stickers/igor.webp" alt="" width="64" height="64" decoding="async"></picture></div></div>
+</div>
+<script>
+(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.album-sticker[data-lyric]').forEach(el=>{
+  const text=el.dataset.lyric,tone=el.dataset.tone;
+  let timer=null,lx=0,ly=0,lm=0;
+  const spawn=(x,y)=>{
+    const s=document.createElement('span');
+    s.className='lyric-pop lyric-pop--'+tone;
+    s.textContent=text;
+    s.style.cssText=`left:${x+(Math.random()-.5)*20}px;top:${y+(Math.random()-.5)*16}px;font-size:${12+Math.floor(Math.random()*5)}px;--dx:${((Math.random()-.5)*140).toFixed(1)}px;--dy:${(-48-Math.random()*80).toFixed(1)}px;--rot:${((Math.random()-.5)*28).toFixed(1)}deg`;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1100);
+  };
+  el.onmouseenter=e=>{lx=e.clientX;ly=e.clientY;for(let i=0;i<4;i++)spawn(lx,ly);clearInterval(timer);timer=setInterval(()=>spawn(lx,ly),140);};
+  el.onmousemove=e=>{lx=e.clientX;ly=e.clientY;const n=Date.now();if(n-lm>80){lm=n;spawn(lx,ly);}};
+  el.onmouseleave=()=>{clearInterval(timer);timer=null;};
+});
+const f1=document.querySelector('.f1-trigger');
+if(!f1)return;
+const car=f1.querySelector('.f1-car'),lights=[...f1.querySelectorAll('.f1-lights i')];
+let racing=false,timers=[];
+const cancel=()=>{timers.forEach(clearTimeout);timers=[];lights.forEach(l=>l.classList.remove('is-on'));};
+const runLap=()=>{
+  if(!car)return;
+  racing=true;lights.forEach(l=>l.classList.remove('is-on'));
+  const r=car.getBoundingClientRect(),p=20,w=innerWidth,h=innerHeight,cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const pts=[[cx,cy],[w-p,cy],[w-p,h-p],[p,h-p],[p,p],[w-p,p],[w-p,cy],[cx,cy]];
+  let total=0;
+  const segs=pts.slice(0,-1).map(([x0,y0],i)=>{
+    const [x1,y1]=pts[i+1],dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI,start=total;
+    total+=len;return{x0,y0,dx,dy,len,ang,start};
+  });
+  const racer=document.createElement('span');
+  racer.className='f1-racer';racer.setAttribute('aria-hidden','true');racer.textContent='🏎️';
+  document.body.appendChild(racer);car.classList.add('is-away');
+  const dur=Math.max(2400,Math.min(3600,total*.72)),t0=performance.now();
+  let lt=0;
+  const step=now=>{
+    const pr=Math.min(1,(now-t0)/dur);
+    const e=pr<.08?.08*(pr/.08)**1.8:pr>.92?1-.08*((1-pr)/.08)**1.8:pr;
+    const d=e*total,seg=segs.find(s=>d<=s.start+s.len)||segs[segs.length-1],f=seg.len?(d-seg.start)/seg.len:1;
+    const x=seg.x0+seg.dx*f,y=seg.y0+seg.dy*f,flip=Math.abs(seg.ang)<90?-1:1;
+    const rot=flip===-1?seg.ang:seg.ang>0?seg.ang-180:seg.ang+180;
+    racer.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) rotate(${rot.toFixed(1)}deg) scaleX(${flip})`;
+    if(now-lt>38){lt=now;const s=document.createElement('span');s.className='f1-trail';s.style.cssText=`left:${x}px;top:${y}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),460);}
+    if(pr<1)requestAnimationFrame(step);else{racer.remove();car.classList.remove('is-away');racing=false;}
+  };
+  requestAnimationFrame(step);
+};
+const start=()=>{if(racing||timers.length)return;lights.forEach((l,i)=>timers.push(setTimeout(()=>l.classList.add('is-on'),i*1000)));timers.push(setTimeout(()=>{timers=[];runLap();},5000));};
+f1.onmouseenter=start;
+f1.onmouseleave=()=>{if(!racing)cancel();};
+f1.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();start();}};
+})();
+</script>
+{% endblock footer -%}
+{% block footer_nav %}{% endblock footer_nav %}

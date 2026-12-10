@@ -1,0 +1,14 @@
+{% extends "base.html" -%}
+
+{% block header -%}
+<p><a href="{{ current_path }}..">..</a>{{ current_path }}</p>
+<h1>{{ taxonomy.name }}</h1>
+{% endblock header -%}
+
+{% block content -%}
+{% if taxonomy.name == "tags" -%}
+<p>{% for t in terms %}<a href="{{ t.permalink | safe }}">#{{ t.name }}</a>[{{ t.pages | length }}] {% endfor %}</p>
+{% else -%}
+<ul>{% for t in terms %}<li><a href="{{ t.permalink | safe }}">{{ t.name }}</a> [{{ t.pages | length }}]</li>{% endfor %}</ul>
+{% endif -%}
+{% endblock content -%}

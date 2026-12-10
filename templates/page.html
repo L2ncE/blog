@@ -1,0 +1,72 @@
+{% extends "base.html" -%}
+
+{% block head -%}
+{% if page.date %}<link rel="preload" href="/fonts/pinyon-title.woff2" as="font" type="font/woff2" crossorigin>{% endif -%}
+{% endblock head -%}
+{% block page_css %}{% if page.date %}{% include "css/page.html" %}{% else %}{% include "css/static.html" %}{% endif %}{% endblock page_css %}
+
+{% block header -%}
+<p><a href="..">..</a>/{{ page.slug }}</p>
+{% if page.date %}<p class="post-meta"><time datetime="{{ page.date }}">{{ page.date | date(format="%Y | %m | %d") }}</time>{% if page.word_count %} <span class="meta-sep">&middot;</span> {{ page.word_count }} 字 <span class="meta-sep">&middot;</span> {{ page.reading_time }} min{% endif %}</p>{% endif -%}
+<h1>{{ page.title }}</h1>
+{% endblock header -%}
+
+{% block content -%}
+<div class="read-progress" aria-hidden="true"></div>
+{{ page.content | safe }}
+{% endblock content -%}
+
+{% block footer -%}
+{% if page.date -%}
+<div class="colophon">
+<button type="button" class="colophon-seal-btn" aria-label="盖章已阅" title="点一下盖章">
+<svg class="colophon-seal" viewBox="0 0 88 88" width="66" height="66" aria-hidden="true"><defs><path id="seal-ring" d="M44 44m-30.5 0a30.5 30.5 0 1 1 61 0 30.5 30.5 0 1 1-61 0"/></defs><circle cx="44" cy="44" r="41" fill="none" stroke="currentColor" stroke-width="1.35" stroke-dasharray="22 2 11 1.5 28 2"/><circle cx="44" cy="44" r="37.5" fill="none" stroke="currentColor" stroke-width=".6" opacity=".72"/><circle cx="44" cy="44" r="23.5" fill="none" stroke="currentColor" stroke-width=".85" stroke-dasharray="16 2 12 1.5"/><text font-size="6.2" letter-spacing="1.8" fill="currentColor" font-family="EB Garamond, Georgia, serif"><textPath href="#seal-ring" startOffset="2%" textLength="188" lengthAdjust="spacing">EX LIBRIS &middot; LANLANCE.CN &middot; AD MMXXVI &middot; </textPath></text><text x="44" y="49.5" text-anchor="middle" font-size="16" fill="currentColor" font-family="Pinyon Script, Snell Roundhand, Georgia, serif">LL</text></svg>
+<span class="colophon-chop" aria-hidden="true">已阅</span>
+</button>
+<div class="colophon-sign"><span class="colophon-sig">{{ config.author }}</span><span class="colophon-date">{{ page.date | date(format="%Y | %m | %d") }}</span></div>
+</div>
+{% endif -%}
+{% if page.lower or page.higher -%}
+<nav class="post-nav" aria-label="Post navigation">
+{% if page.higher %}<a class="post-nav-prev" href="{{ page.higher.permalink | safe }}">&larr; {{ page.higher.title }}</a>{% else %}<span></span>{% endif -%}
+{% if page.lower %}<a class="post-nav-next" href="{{ page.lower.permalink | safe }}">{{ page.lower.title }} &rarr;</a>{% endif -%}
+</nav>
+{% endif -%}
+{% if page.taxonomies.tags or page.taxonomies.categories -%}
+<p class="taxonomies">{% if page.taxonomies.tags %}{% for t in page.taxonomies.tags %}{% set tp = t | slugify %}<a href="{{ get_url(path='/tags/' ~ tp) }}">#{{ t }}</a> {% endfor %}{% endif %}{% if page.taxonomies.categories %}{% for c in page.taxonomies.categories %}{% set cp = c | slugify %}<a href="{{ get_url(path='/categories/' ~ cp) }}">+{{ c }}</a> {% endfor %}{% endif %}</p>
+{% endif -%}
+{% if page.date %}<div id="giscus-mount"></div>{% endif -%}
+{% if page.date %}<script>
+(()=>{
+document.querySelectorAll('pre').forEach(pre=>{
+  const code=pre.querySelector('code');if(!code)return;
+  const b=document.createElement('button');b.type='button';b.className='copy-btn';b.setAttribute('aria-label','Copy code');b.textContent='copy';
+  b.onclick=()=>navigator.clipboard?.writeText(code.innerText).then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1500);});
+  pre.appendChild(b);
+});
+const imgs=document.querySelectorAll('main img');
+if(imgs.length){
+  const dlg=document.createElement('dialog'),di=document.createElement('img');
+  dlg.className='img-lightbox';dlg.appendChild(di);document.body.appendChild(dlg);
+  dlg.onclick=()=>dlg.close();
+  imgs.forEach(img=>{img.onclick=()=>{di.src=img.currentSrc||img.src;di.alt=img.alt||'';dlg.showModal();};});
+}
+const seal=document.querySelector('.colophon-seal-btn');
+if(seal){
+  const k='stamped:'+location.pathname;
+  try{if(localStorage.getItem(k))seal.classList.add('is-stamped');}catch{}
+  seal.onclick=()=>{seal.classList.remove('is-pressing');void seal.offsetWidth;seal.classList.add('is-pressing','is-stamped');try{localStorage.setItem(k,'1');}catch{}};
+}
+const mount=document.getElementById('giscus-mount');
+if(mount){
+  const load=()=>{
+    const s=document.createElement('script');
+    s.src='https://giscus.app/client.js';s.crossOrigin='anonymous';s.async=true;
+    Object.entries({repo:'{{ config.extra.giscus.data_repo }}','repo-id':'{{ config.extra.giscus.data_repo_id }}',category:'{{ config.extra.giscus.data_category }}','category-id':'{{ config.extra.giscus.data_category_id }}',mapping:'og:title',strict:'0','reactions-enabled':'1','emit-metadata':'0','input-position':'bottom',theme:'light',lang:'{{ config.extra.giscus.lang }}'}).forEach(([k,v])=>s.setAttribute('data-'+k,v));
+    mount.appendChild(s);
+  };
+  if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load();}},{rootMargin:'250px'});io.observe(mount);}else load();
+}
+})();
+</script>{% endif -%}
+{% endblock footer -%}

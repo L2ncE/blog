@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set title = page.title | default(value=section.title | default(value=config.title)) -%}
+{% set description = page.description | default(value=section.description | default(value=config.description)) | truncate(length=150) -%}
+{% set url = page.permalink | default(value=section.permalink | default(value=config.base_url)) -%}
+{% if page.date and page.slug %}{% set og_image = get_url(path="images/og/" ~ page.slug ~ ".png", trailing_slash=false) %}{% else %}{% set og_image = get_url(path="images/og/default.png", trailing_slash=false) %}{% endif -%}
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="author" content="{{ config.author }}">
+<meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ url | safe }}">
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<link rel="canonical" href="{{ url | safe }}">
+<link rel="ard" href="/.well-known/ard.json">
+<link rel="icon" type="image/png" href="{{ get_url(path=config.extra.logo, trailing_slash=false) }}">
+<link rel="alternate" type="application/atom+xml" title="RSS" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"{% if page.date %}BlogPosting","datePublished":{{ page.date | json_encode() | safe }}{% else %}WebSite"{% endif %},"url":{{ url | json_encode() | safe }},"name":{{ title | json_encode() | safe }},"headline":{{ title | json_encode() | safe }},"description":{{ description | json_encode() | safe }},"author":{"@type":"Person","name":{{ config.author | json_encode() | safe }}}}</script>
+<link rel="preload" href="/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+{% block head %}{% endblock head -%}
+<style>{% include "css/core.html" %}{% block page_css %}{% endblock page_css %}</style>
+</head>
+<body>
+<div class="w">
+<header>
+<nav>{% for item in config.extra.header_nav -%}
+{% set href = item.url | default(value="") %}{% if not href %}{% set href = get_url(path=item.path, trailing_slash=true) %}{% endif -%}
+{% set active = item.path and current_path and ((item.path == "/" and current_path == "/") or (item.path != "/" and current_path is starting_with(item.path))) -%}
+<a href="{{ href | safe }}"{% if active %} class="nav-active" aria-current="page"{% endif %}{% if item.new_tab %} target="_blank" rel="noreferrer noopener"{% endif %}>{{ item.name }}</a>
+{% endfor -%}</nav>
+{% block header %}<h1 class="site-title">{{ config.title }}</h1>{% endblock header -%}
+</header>
+<main class="page-content" aria-label="Content">{% block content %}{% endblock content %}</main>
+<footer>
+{% block footer %}{% endblock footer -%}
+{% block footer_nav %}<div class="footer-content"><nav>{% for item in config.extra.footer_nav %}<a href="{{ item.url | safe }}">{{ item.name }}</a>{% if not loop.last %}<span class="nav-sep" aria-hidden="true">&nbsp;|&nbsp;</span>{% endif %}{% endfor %}</nav></div>{% endblock footer_nav -%}
+</footer>
+</div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"c3d7dadaf7ca4a128e56dbd039d25cf6"}'></script>
+</body>
+</html>

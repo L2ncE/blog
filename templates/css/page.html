@@ -1,0 +1,48 @@
+.post-meta{text-align:right;margin:16px 0 8px}
+.read-progress{display:none}
+@supports (animation-timeline:scroll()){.read-progress{display:block;position:fixed;top:0;left:0;width:100%;height:2px;background:#9e1b1e;transform-origin:0 50%;transform:scaleX(0);animation:read-progress linear both;animation-timeline:scroll(root block);z-index:100}}
+@keyframes read-progress{to{transform:scaleX(1)}}
+.zola-anchor{margin-left:8px;text-decoration:none;opacity:0;color:#6a6a6a;font-weight:400;transition:opacity .15s ease}
+h1:hover .zola-anchor,h2:hover .zola-anchor,h3:hover .zola-anchor,h4:hover .zola-anchor,.zola-anchor:focus{opacity:1}
+hr{border:0;height:1.5em;margin:44px 0;text-align:center;position:relative}
+hr::before{content:"";position:absolute;left:18%;right:18%;top:50%;border-top:1px solid #e8e3db}
+hr::after{content:"❦";position:relative;display:inline-block;padding:0 12px;background:#fff;color:#9e1b1e;font-size:14px;line-height:1.5em;opacity:.72}
+table{width:100%;border-collapse:collapse;overflow-wrap:anywhere;margin:24px 0;font-size:14px}
+th,td{border-bottom:1px solid #e5e5e5;padding:12px 16px;text-align:left}
+th{color:#000;font-weight:600;border-bottom-color:#181818}
+code{color:#181818;background:#f4f4f5;padding:2px 6px;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:14px}
+pre{position:relative;margin:24px 0}
+pre code{display:block;overflow-x:auto;padding:36px 20px 20px;color:#181818;background:#fafafa;border:1px solid #e5e5e5;border-radius:12px;font-size:14px;line-height:1.6}
+pre code[data-lang]::before{content:attr(data-lang);position:absolute;top:8px;left:16px;font-size:12px;color:#6a6a6a;text-transform:lowercase;user-select:none}
+.copy-btn{position:absolute;top:8px;right:12px;background:#fff;border:1px solid #e5e5e5;border-radius:8px;color:#6a6a6a;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;padding:4px 8px;cursor:pointer;opacity:0;transition:opacity .15s ease,color .15s ease,border-color .15s ease}
+.copy-btn:hover,.copy-btn:focus-visible{color:#000;border-color:#181818;opacity:1}
+pre:hover .copy-btn,pre:focus-within .copy-btn{opacity:1}
+@media (hover:none){.copy-btn{opacity:1}}
+blockquote{font-style:normal;border:0;border-left:3px double rgba(158,27,30,.72);margin:26px 0;padding:6px 0 6px 20px;color:#555}
+blockquote p{margin:0}
+main img{cursor:zoom-in}
+dialog.img-lightbox{border:0;padding:0;background:transparent;max-width:92vw;max-height:92vh;overflow:visible}
+dialog.img-lightbox::backdrop{background:rgba(0,0,0,.78)}
+dialog.img-lightbox img{max-width:92vw;max-height:92vh;width:auto;height:auto;border-radius:12px;cursor:zoom-out}
+.colophon{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin:44px 0 8px}
+.colophon-seal-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;cursor:pointer;color:#9e1b1e}
+.colophon-seal-btn:hover .colophon-seal{opacity:.88}
+.colophon-seal-btn:focus-visible{outline:1px dashed #9e1b1e;outline-offset:4px;border-radius:50%}
+.colophon-seal{color:#9e1b1e;opacity:.68;transform:rotate(-11deg);transition:transform .22s ease,opacity .2s ease;flex-shrink:0}
+.colophon-seal-btn.is-pressing .colophon-seal{animation:seal-press .36s cubic-bezier(.22,1,.36,1)}
+.colophon-seal-btn.is-stamped .colophon-seal{opacity:.86;transform:rotate(-6deg)}
+.colophon-chop{position:absolute;right:-12px;top:-6px;padding:1px 4px;border:1px solid #9e1b1e;border-radius:2px;background:rgba(255,255,255,.94);color:#9e1b1e;font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:10px;line-height:1.25;letter-spacing:.08em;transform:rotate(9deg) scale(1.35);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s cubic-bezier(.22,1,.36,1)}
+.colophon-seal-btn.is-stamped .colophon-chop{opacity:.9;transform:rotate(9deg) scale(1)}
+@keyframes seal-press{0%{transform:rotate(-11deg) scale(1)}40%{transform:rotate(-4deg) scale(.84)}100%{transform:rotate(-6deg) scale(1)}}
+.colophon-sign{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+.colophon-sig{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",Georgia,serif;font-size:26px;color:#181818}
+.colophon-date{font-family:"EB Garamond","Times New Roman",serif;font-size:13px;font-variant-numeric:oldstyle-nums tabular-nums;color:#6a6a6a;letter-spacing:.04em}
+.post-nav{display:flex;justify-content:space-between;gap:24px;margin:36px 0 24px;padding-top:24px;border-top:1px solid #ececec;font-size:14px}
+.taxonomies{text-align:center;margin:24px 0;font-size:14px}
+.taxonomies a{color:#6a6a6a;margin:0 4px;text-decoration:none}
+.taxonomies a:hover{color:#000;text-decoration:underline}
+.img-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:28px 0;align-items:start}
+.img-gallery picture{display:block;margin:0}
+.img-gallery img{width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.colophon-seal-btn.is-pressing .colophon-seal{animation:none;transition:none;transform:none}}
+@media (max-width:640px){table{display:block;overflow-x:auto}.post-nav{flex-direction:column;gap:12px}}

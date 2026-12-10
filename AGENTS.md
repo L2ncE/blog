@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Zola 静态博客（0.22.1），主题 no-style-please（vendored，无上游）。
+Zola 静态博客（0.22.1），自定义零依赖模板（`templates/`，无外部 theme）。
 
 ## 内容分区
 
@@ -22,17 +22,15 @@ Zola 静态博客（0.22.1），主题 no-style-please（vendored，无上游）
 
 完成判据：build 无报错，且 `public/` 产物与预期一致。本机 zola 与 CF Pages 构建镜像（v3）版本保持一致，升级框架时两边同步。
 
-## 样式同步（改 CSS 前必读）
+## 样式组织
 
-CSS 已内联进 `themes/no-style-please/templates/base.html` 的 `<style>` 块（为消除渲染阻塞请求）。`themes/no-style-please/sass/style.scss` 是样式唯一源头。
-
-改 sass 后依次：build → 把 `public/style.css` 的内容替换进 base.html 的 `<style>` 块 → 再 build 验证。只改 `zola.toml` 或 `content/` 无需同步。
+样式按页面类型拆分在 `templates/css/`（`core.html` / `home.html` / `page.html` / `static.html`），构建时由模板直接内联进 `<style>`，无需手工同步 `style.scss`。修改对应 CSS 后 `zola build` 并在真实浏览器中验收即可。
 
 ## 前端设计规范
 
 所有前端样式、模板与交互改动遵循根目录 [`DESIGN.md`](DESIGN.md)。
 
-- 改动样式后必须同步遵守上方「样式同步」流程，并在真实浏览器中完成视觉验收。
+- 改动样式后需在真实浏览器中完成视觉验收。
 - 项目级覆写：正文与标题沿用学术衬线字体（`Times New Roman` / `Songti SC`），不采用 `DESIGN.md` 中的 Geist；首页站点名使用自托管 `Pinyon Script` 斜花体；保留首页个性化装饰彩蛋。
 
 ## 主题维护
