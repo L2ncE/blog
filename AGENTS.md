@@ -20,7 +20,7 @@ Zola 静态博客（0.22.1），自定义零依赖模板（`templates/`，无外
 ~/.local/bin/zola build
 ```
 
-完成判据：build 无报错，且 `public/` 产物与预期一致。本机 zola 与 CF Pages 构建镜像（v3）版本保持一致，升级框架时两边同步。
+完成判据：build 无报错，且 `public/` 产物与预期一致。本机 Zola 与 `scripts/build.sh` 中锁定的 `ZOLA_VERSION`（当前 `0.22.1`）保持一致，升级框架时两边同步。
 
 ## 样式组织
 
@@ -48,11 +48,5 @@ Zola 静态博客（0.22.1），自定义零依赖模板（`templates/`，无外
 ## 发布
 
 - 新增文章后运行 `python3 scripts/generate-og.py`，为 `static/images/og/<slug>.png` 生成黑白印刷风 OG 分享卡片。
-- commit 后 push main，CF Pages 自动构建。
-- push 后等 CF Pages 构建完成，刷新 Cloudflare 边缘缓存（HTML 边缘缓存 15 分钟，清缓存可立刻生效）：
-
-```sh
-(cd /tmp && cf cache purge -z lanlance.cn --body '{"purge_everything":true}' --force)
-```
-
-- 静态资源缓存与安全响应头规则在 `static/_headers`。
+- commit 后 push `main`，Vercel 通过 `vercel.json`（`sh scripts/build.sh`）自动构建上线；边缘路由 `proxy.js` 复用 `functions/_middleware.js`（curl 终端名片、`Accept: text/markdown`、`/random`）。
+- 生产缓存与安全响应头规则在 `vercel.json`；`static/_headers` 保留供 Cloudflare Pages 备站使用。
