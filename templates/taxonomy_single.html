@@ -9,7 +9,7 @@
 {% set pages = paginator.pages | default(value=term.pages) -%}
 <ul>
 {% for p in pages -%}
-<li><a href="{{ p.permalink | safe }}">{% if p.date %}<time class="post-date" datetime="{{ p.date }}">{{ p.date | date(format="%Y | %m | %d") }}</time> <span class="date-sep">&mdash;</span> {% endif %}{{ p.title }}</a>{% if p.description %}<span class="post-desc">{{ p.description }}</span>{% endif %}</li>
+<li><a href="{{ p.permalink | safe }}">{% if p.date %}<time class="post-date" datetime="{{ p.date }}">{{ p.date | date(format="%Y | %m | %d") }}</time> <span class="date-sep">&mdash;</span> {% endif %}<span style="view-transition-name:pt-{{ p.slug }}">{{ p.title }}</span></a>{% if p.description %}<span class="post-desc">{{ p.description }}</span>{% endif %}</li>
 {% endfor -%}
 </ul>
 {% if paginator -%}

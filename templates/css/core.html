@@ -1,3 +1,4 @@
+@view-transition{navigation:auto}
 @font-face{font-family:"EB Garamond";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/eb-garamond.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
 @font-face{font-family:"GaramondFallback";src:local("Times New Roman"),local("Georgia");size-adjust:96%;ascent-override:96%;descent-override:28%;line-gap-override:0%}
 *,*::before,*::after{box-sizing:border-box}
@@ -33,5 +34,16 @@ nav{text-align:center}
 footer{margin-top:36px}
 .footer-content{display:flex;flex-direction:column;align-items:center;gap:16px}
 img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:8px}
+dialog.cmd-k{width:min(520px,calc(100vw - 32px));margin:16vh auto auto;padding:0;border:1px solid #e5e5e5;border-radius:12px;background:#fff;color:#181818;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+dialog.cmd-k::backdrop{background:rgba(24,24,24,.28);backdrop-filter:blur(2px)}
+dialog.cmd-k input{width:100%;padding:16px 20px;border:0;border-bottom:1px solid #ececec;font:inherit;font-size:15px;color:#181818;background:#fff;outline:none}
+.cmd-k-list{list-style:none;margin:0;padding:8px 0;max-height:52vh;overflow-y:auto}
+.cmd-k-list li{margin:0}
+.cmd-k-list li::before{content:none}
+.cmd-k-list a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 20px;text-decoration:none;color:#181818;font-size:14.5px;font-weight:400}
+.cmd-k-list a.is-sel,.cmd-k-list a:hover{background:#f5f5f4;color:#000}
+.cmd-k-list time{flex-shrink:0;font-size:12.5px;color:#6a6a6a;font-variant-numeric:tabular-nums}
+.cmd-k-empty{padding:16px 20px;color:#6a6a6a;font-size:14px}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media (max-width:640px){.w{padding:40px 20px}header nav{justify-content:center;column-gap:14px}h1.site-title{font-size:38px;padding-left:34px}}
-@media print{header nav,.copy-btn,.post-nav,#giscus-mount,footer,.read-progress,.zola-anchor,.rose-sticker,.zastavka,.paper-desk,.f1-racer,.f1-trail{display:none!important}.w{max-width:100%;padding:0}pre code{border:1px solid #999;white-space:pre-wrap}}
+@media print{header nav,.copy-btn,.post-nav,#giscus-mount,footer,.read-progress,.zola-anchor,.rose-sticker,.zastavka,.paper-desk,.f1-racer,.f1-trail,dialog.cmd-k{display:none!important}.w{max-width:100%;padding:0}pre code{border:1px solid #999;white-space:pre-wrap}}
