@@ -62,7 +62,7 @@ if(mount){
   const load=()=>{
     const s=document.createElement('script');
     s.src='https://giscus.app/client.js';s.crossOrigin='anonymous';s.async=true;
-    Object.entries({repo:'{{ config.extra.giscus.data_repo }}','repo-id':'{{ config.extra.giscus.data_repo_id }}',category:'{{ config.extra.giscus.data_category }}','category-id':'{{ config.extra.giscus.data_category_id }}',mapping:'og:title',strict:'0','reactions-enabled':'1','emit-metadata':'0','input-position':'bottom',theme:'light',lang:'{{ config.extra.giscus.lang }}'}).forEach(([k,v])=>s.setAttribute('data-'+k,v));
+    Object.entries({repo:{{ config.extra.giscus.data_repo | json_encode() | safe }},'repo-id':{{ config.extra.giscus.data_repo_id | json_encode() | safe }},category:{{ config.extra.giscus.data_category | json_encode() | safe }},'category-id':{{ config.extra.giscus.data_category_id | json_encode() | safe }},mapping:'og:title',strict:'0','reactions-enabled':'1','emit-metadata':'0','input-position':'bottom',theme:'light',lang:{{ config.extra.giscus.lang | json_encode() | safe }}}).forEach(([k,v])=>s.setAttribute('data-'+k,v));
     mount.appendChild(s);
   };
   if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load();}},{rootMargin:'250px'});io.observe(mount);}else load();
